@@ -4,7 +4,7 @@ import { Footer } from "@/components/site/Footer";
 import { Eyebrow, Section } from "@/components/site/primitives";
 
 const TITLE = "Privacy Policy — Airavoto Gaming POS";
-const DESCRIPTION = "Privacy policy for Airavoto Gaming POS and the Airavoto Gaming live availability platform.";
+const DESCRIPTION = "Privacy policy for Airavoto Gaming POS, the live availability platform, and optional Google Drive encrypted backups.";
 const URL = "https://airavotogaming.com/privacy";
 
 export const Route = createFileRoute("/privacy")({
@@ -62,7 +62,17 @@ Airavoto does not need the local database contents to display the public live-av
     title: "5. Service providers and transfers",
     body: `The Website and Platform may be hosted by third-party infrastructure providers, and Platform records may be stored in a managed database used to operate the service. The Website may load fonts or other static resources from third-party delivery services. These providers process information only as needed to host, secure, deliver, and maintain the relevant service.
 
-Airavoto does not sell café operational data or use customer records from the local POS database for advertising. Optional integrations, if introduced, will be documented before they are enabled.`,
+Airavoto does not sell café operational data or use customer records from the local POS database for advertising. When Google Drive backups are enabled, the POS sends the encrypted backup directly from the café's computer to the Google Drive account selected by the café administrator; Airavoto does not receive the backup contents.`,
+  },
+  {
+    title: "5.1 Google Drive encrypted backups",
+    body: `Google Drive access: When an administrator connects a Google account, Airavoto requests Google's drive.file permission. This permission is limited to files the app creates or files opened or shared with the app; Airavoto does not request access to the user's entire Drive. The POS creates or updates its backup file in that selected Google Drive account.
+
+Backup contents and encryption: A backup may contain POS database records and selected local business settings. The sessions table and database columns whose names match filters for passwords, secrets, credentials, API keys, tokens, pairing codes, or session cookies are excluded. The POS encrypts the backup on the local computer using AES-256-GCM before upload. Google receives the encrypted file and its readable metadata, such as the filename and timestamps, and provides account-level storage-quota information to the POS.
+
+Local credentials and recovery: Google authorization tokens and the backup-encryption key are stored on the POS computer in Windows Credential Manager. A separate recovery key can be exported and should be stored privately; anyone who has that key can decrypt the backup. Google Drive download, decryption, and restore have not been confirmed as a complete workflow, so Airavoto does not represent restoration from Drive as a tested recovery service.
+
+Automatic backup and deletion: If enabled, automatic backups run about once every 24 hours while Airavoto POS is open and the Google connection remains active. Disconnecting removes the local authorization from the POS but does not delete the Drive file or revoke the Google account grant. To revoke Google's grant, remove Airavoto's access in Google Account security settings. To delete the backup, delete the file from Google Drive.`,
   },
   {
     title: "6. Security and retention",
@@ -97,14 +107,14 @@ function PrivacyPage() {
         <div className="relative mx-auto w-full max-w-6xl px-5 text-center">
           <Eyebrow>Legal</Eyebrow>
           <h1 className="mx-auto mt-8 max-w-3xl text-balance text-5xl font-bold leading-[1.02] tracking-[-0.03em] sm:text-6xl">Privacy Policy</h1>
-          <p className="mx-auto mt-4 text-sm text-muted-foreground">Last updated: September 2026</p>
+          <p className="mx-auto mt-4 text-sm text-muted-foreground">Last updated: December 1, 2026</p>
         </div>
       </section>
       <Section>
         <div className="mx-auto max-w-3xl">
           <div className="rounded-2xl border border-border bg-surface p-6">
             <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">TL;DR</p>
-            <p className="mt-3 text-base leading-relaxed text-foreground/90">Airavoto POS keeps detailed café operations locally, but it sends limited account, licensing, café-profile, and live availability information to Airavoto services so verification and the public directory can work. We do not intend the public directory to contain customer records, payment details, staff passwords, or private API credentials.</p>
+            <p className="mt-3 text-base leading-relaxed text-foreground/90">Airavoto POS keeps café operations locally by default and separately sends limited account, licensing, café-profile, and live availability information to Airavoto services. If an administrator connects Google Drive, the POS uploads an AES-256-GCM-encrypted POS backup directly to that café's selected Google Drive; Airavoto does not receive the backup contents.</p>
           </div>
           <div className="mt-10 space-y-10">
             {sections.map((s) => (
